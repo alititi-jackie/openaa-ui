@@ -1,2 +1,6 @@
-# openaa-ui
-OpenAA Shared UI Components and Design System
+# OpenAA UI
+OpenAA 系列网站公共设计系统。初始版本 0.1.0，尚未接入各站。
+
+加载顺序：tokens.css、layout.css、header.css、footer.css。内页显式设置 html.oa-layout；使用 oa-* 类名，避免污染业务组件。sites.json 为站点顺序和名称的唯一来源。各框架在本地适配 HTML、Astro、React 组件，保留原有分享与安装逻辑。使用已核实原版 Logo。
+
+发布采用固定提交版本同步至各站本地；不得在运行时跨站引用 CSS。主站和 Go 首页不参与。详见 AGENTS.md。
