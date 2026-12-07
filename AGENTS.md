@@ -4,3 +4,5 @@
 Go 首页不得应用普通内页外框或按钮尺寸；构建时同步公共资源，保留原有悬浮布局。
 
 返回顶部：适用 Go、EN、DMV、Tools、Number、Domains 六站，主站排除。构建时固定版本同步 floating-navigation.css/js；使用 oa-floating-navigation、oa-floating-button，滚动超过 600px 显示，保留各站已有返回上一页及特殊底部避让。域名站仅纳入此悬浮组件规范，不改变现有布局。
+
+顶部加载进度条：适用 Go、EN、DMV、Tools、Number 五站，主站排除，规格源自主站原版（3px、#2563eb、轨道 rgba(37,99,235,.15)、5 秒缓动至 70%、落地不补满）。构建时固定版本同步 progress.css/js，使用 oa-progress、oa-progress-bar；各站不得再保留本地自制进度条。DMV 保留其 React 组件 NavProgress（Next 客户端导航 + 行内样式防覆盖），规格须与 progress.css 一致。
