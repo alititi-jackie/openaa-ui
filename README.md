@@ -1,5 +1,5 @@
 # OpenAA UI
-OpenAA 系列网站公共设计系统。版本 0.4.2。普通页面外框对齐主站：默认最大 560px，768px 起 760px，1024px 起 960px，1280px 起 1040px；正文与页首跟随外框，保留统一阴影。各站须更新固定版本后重新构建才能生效。
+OpenAA 系列网站公共设计系统。版本 0.5.0。普通页面外框对齐主站：默认最大 560px，768px 起 760px，1024px 起 960px，1280px 起 1040px；正文与页首跟随外框，保留统一阴影。各站须更新固定版本后重新构建才能生效。
 
 适用站点：家族站点共 8 个，顺序与名称以 sites.json 为唯一来源：OpenAA、Go导航、EN英语、DMV题库、Tools工具、Box百宝箱、Number手机靓号、Domains域名馆。其中 openaa.com 是独立站点，不属于本仓库：它只出现在家族名单里供各站菜单与页脚链接，本身不使用本仓库的任何 UI 资源，其页面与导航由它自己的后台管理，不得按本仓库规范改动它。使用公共框架（页首、页脚、页宽等成套资源）的是 Go、EN、DMV、Tools、Number、Domains 六站；Box 为部分接入（tokens、页首、返回顶部），版式与页脚为其自有；各组件的细节范围以各自条目为准。各站新加页面等改动，先以本仓库为准。往本仓库新加任何组件或资源，须先经站长同意。
 
@@ -13,7 +13,7 @@ Go 首页不得应用普通内页外框或按钮尺寸；构建时同步公共�
 
 顶部加载进度条：适用 Go、EN、DMV、Tools、Number 五站，主站排除（规格源自主站原版）。构建时固定版本同步 progress.css/js；使用 oa-progress、oa-progress-bar。点击同站链接触发，内条 5 秒缓动至 70%，落地不补满不淡出，10 秒兜底复位，pageshow 复位，prefers-reduced-motion 时禁用。DMV 为 Next 客户端导航，保留其 React 组件 NavProgress 的原生实现（行内样式防全局规则覆盖），规格与本条一致，不同步 progress.js。
 
-版本 0.4.2 新增「导航套、控件套、内容套、反馈套」，能以主站现行规格为基准的均以主站为基准（按钮、输入框、提示条）；主站仍不参与同步。各站构建时固定版本同步，不得运行时跨站引用。
+版本 0.5.0 新增「导航套、控件套、内容套、反馈套」，能以主站现行规格为基准的均以主站为基准（按钮、输入框、提示条）；主站仍不参与同步。各站构建时固定版本同步，不得运行时跨站引用。
 
 悬浮返回上一页：适用 Go、EN、DMV、Tools、Number、Domains 六站，主站排除。floating-navigation.js 自动生成（data-oa-go-back），与返回顶部同容器同规格（44px 圆钮）；有历史时 history.back()，无历史时回退到 body[data-oa-back-fallback] 或本站首页；站点根路径（/）不显示。各站不得再自写返回按钮；DMV 保留 React 适配实现（GlobalNavigationButtons），规格须与本条一致。特殊底部避让（如 DMV 模拟考试页）由各站以 --oa-floating-bottom 调整。
 
@@ -32,3 +32,5 @@ Go 首页不得应用普通内页外框或按钮尺寸；构建时同步公共�
 反馈套（feedback.css + toast.js）：oa-toast 底部居中提示条（距底 80px、圆角 12px、#27272a 底白字、2.5 秒自动消失，规格对齐主站 StatusToast）；调用 window.OpenAAUI.toast(文字)。各站不得再用 alert 或自制提示条。
 
 基准说明（0.4.0）：oa-btn、oa-field、oa-toast、oa-card、oa-chips 的取值已逐项对照主站现行样式（主按钮 rounded-xl 蓝 14px/800、表单 rounded-xl 边 slate-200、StatusToast 锌灰圆角 12px 距底 80px、列表卡 rounded-2xl 边 slate-100 p-4 shadow-sm、筛选胶囊 rounded-full 边 slate-200 选中实心蓝）。面包屑、横向导航、悬浮返回三项主站没有对应形态，沿用站长已确认的子站基准（Go 横向导航款、Tools 悬浮钮款）。
+
+定版 0.5.0：oa-empty 兼作全站 404 版式（居中、最大宽 420px、蓝色眉题 oa-empty-eyebrow 14px/800、标题 24px/800、说明灰字、oa-empty-actions 按钮行），规格对齐主站 not-found 页；各站 404 只换中间块，页头页脚不动。layout.css 增加全局 polish：::selection 品牌蓝浅底、链接/按钮 :focus-visible 品牌蓝轮廓。至此组件套定版，各站按本站迁移清单一次性同步本版本，不得分轮跟版。

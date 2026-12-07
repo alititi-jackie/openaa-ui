@@ -11,6 +11,8 @@ a.oa-card:hover{border-color:var(--oa-brand,#2563eb)}
 .oa-content a:hover{text-decoration:underline}
 .oa-content ul,.oa-content ol{margin:0 0 12px;padding-left:22px}
 .oa-content li{margin:4px 0}
-.oa-empty{padding:48px 20px;text-align:center}
-.oa-empty .oa-empty-title{font-size:16px;font-weight:600;color:#374151;margin:0 0 6px}
+.oa-empty{max-width:420px;margin:0 auto;padding:48px 20px;text-align:center}
+.oa-empty .oa-empty-eyebrow{font-size:14px;font-weight:800;color:var(--oa-brand,#2563eb);margin:0 0 12px}
+.oa-empty .oa-empty-title{font-size:24px;font-weight:800;color:var(--oa-text,#111827);margin:0 0 10px}
 .oa-empty .oa-empty-text{font-size:14px;line-height:1.7;color:var(--oa-muted,#6b7280);margin:0}
+.oa-empty .oa-empty-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
