@@ -6,3 +6,5 @@ OpenAA 系列网站公共设计系统。版本 0.2.0。普通页面外框对齐�
 发布采用固定提交版本同步至各站本地；不得在运行时跨站引用 CSS。主站不参与。Go 首页复用公共品牌、名单、图标和行为，但保留独立布局。详见 AGENTS.md。
 
 Go 首页不得应用普通内页外框或按钮尺寸；构建时同步公共资源，保留原有悬浮布局。
+
+返回顶部：适用 Go、EN、DMV、Tools、Number、Domains 六站，主站排除。构建时固定版本同步 floating-navigation.css/js；使用 oa-floating-navigation、oa-floating-button，滚动超过 600px 显示，保留各站已有返回上一页及特殊底部避让。域名站仅纳入此悬浮组件规范，不改变现有布局。
