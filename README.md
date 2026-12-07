@@ -1,5 +1,5 @@
 # OpenAA UI
-OpenAA 系列网站公共设计系统。初始版本 0.1.0，尚未接入各站。
+OpenAA 系列网站公共设计系统。版本 0.2.0。普通页面外框对齐主站：默认最大 560px，768px 起 760px，1024px 起 960px，1280px 起 1040px；正文与页首跟随外框，保留统一阴影。各站须更新固定版本后重新构建才能生效。
 
 加载顺序：tokens.css、layout.css、header.css、footer.css。内页显式设置 html.oa-layout；使用 oa-* 类名，避免污染业务组件。sites.json 为站点顺序和名称的唯一来源。各框架在本地适配 HTML、Astro、React 组件，保留原有分享与安装逻辑。使用已核实原版 Logo。
 
