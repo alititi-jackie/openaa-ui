@@ -1,0 +1,12 @@
+.oa-floating-navigation{position:fixed;right:max(16px,calc((100vw - var(--oa-floating-width,1040px))/2 + 16px),env(safe-area-inset-right));bottom:calc(var(--oa-floating-bottom,24px) + env(safe-area-inset-bottom));z-index:50;display:flex;flex-direction:column;gap:8px}
+@media(max-width:1279px){.oa-floating-navigation{--oa-floating-width:960px}}
+@media(max-width:1023px){.oa-floating-navigation{--oa-floating-width:760px}}
+@media(max-width:767px){.oa-floating-navigation{--oa-floating-width:560px}}
+.oa-floating-button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid #e2e8f0;border-radius:50%;background:#fff;color:#334155;box-shadow:0 2px 8px rgba(15,23,42,.10);cursor:pointer;transition:background-color .15s,color .15s}
+.oa-floating-button svg{width:22px;height:22px}
+.oa-floating-button[hidden],.oa-floating-navigation[hidden]{display:none!important}
+@media(hover:hover){.oa-floating-button:hover{background:#f8fafc;color:#2563eb}}
+.oa-floating-button:active{background:#f1f5f9}
+.oa-floating-button:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.oa-floating-button{transition:none}}
+@media print{.oa-floating-navigation{display:none!important}}
