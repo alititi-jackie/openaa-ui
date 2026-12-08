@@ -1,0 +1,19 @@
+/* Go owns geometry. Themes only paint the existing surfaces. */
+:root[data-oa-home][data-oa-theme=minimal]{--brand:#344054;--soft:#f6f7f9;--line:#e3e6ea;--shadow:0 1px 4px #1111}
+:root[data-oa-home][data-oa-theme=dark]{color-scheme:dark;--bg:#101827;--text:#f4f7fc;--muted:#bcc9da;--line:#45546d;--brand:#97c6ff;--soft:#233148;--soft-hover:#33445c;--shadow:0 0 0 2px #97c6ff}
+[data-oa-home][data-oa-theme=dark] :is(.search-box,.featured-card,.top-action,.sites-menu,.uft,.brand-discovery,.morelinks){background:#192539;color:var(--text)}
+[data-oa-home][data-oa-theme=dark] :is(.shortcut-label,.shortcut-icon,.uft a,.uft-copy,.sites-menu a,.brand-discovery a,.brand-discovery button){color:var(--text)}
+[data-oa-home][data-oa-festival=spring]{--accent:#ac1d2b;--wash:#ffe4cc;--trim:#d6a348;--ornament:"🏮"}
+[data-oa-home][data-oa-festival=christmas]{--accent:#086047;--wash:#d8f4e5;--trim:#b53f39;--ornament:"❄"}
+[data-oa-home][data-oa-festival=newyear]{--accent:#384ca0;--wash:#e6e8ff;--trim:#cf9d40;--ornament:"✦"}
+:root[data-oa-home][data-oa-festival]{--brand:var(--accent);--soft:color-mix(in srgb,var(--wash) 50%,var(--bg))}
+:root[data-oa-home][data-oa-festival][data-oa-theme=dark]{--brand:var(--wash);--soft:color-mix(in srgb,var(--accent) 36%,var(--bg));--wash-bg:var(--accent)}
+[data-oa-home][data-oa-festival] body{background:radial-gradient(ellipse 85% 360px at 50% -80px,var(--wash-bg,var(--wash)),transparent),var(--bg)}
+[data-oa-home][data-oa-festival] body:before,[data-oa-home][data-oa-festival] body:after{content:var(--ornament);position:absolute;top:5px;left:3vw;pointer-events:none;font-size:30px;color:var(--trim);opacity:.82}
+[data-oa-home][data-oa-festival] body:after{left:auto;right:3vw;top:96px}
+@media(max-width:900px){[data-oa-home][data-oa-festival] body:after{display:none}}
+[data-oa-home]:is([data-oa-festival],[data-oa-theme=dark],[data-oa-theme=minimal]) :is(.brand-open,.search-button,.site-row a){color:var(--brand)}
+[data-oa-home][data-oa-theme=dark] .brand-aa{color:var(--text)}
+[data-oa-home][data-oa-festival] .search-box{border-color:var(--trim)}
+[data-oa-home][data-oa-festival] .engine-tab[aria-pressed=true]{background:var(--soft)}
+[data-oa-home][data-oa-festival] .tagline{color:var(--brand)}
