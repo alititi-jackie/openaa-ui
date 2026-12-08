@@ -1,0 +1,28 @@
+{
+  "theme": "classic",
+  "zone": "America/New_York",
+  "enabled": true,
+  "events": [
+    {
+      "id": "christmas",
+      "start": "2026-12-15",
+      "end": "2026-12-27",
+      "priority": 5,
+      "enabled": false
+    },
+    {
+      "id": "newyear",
+      "start": "2026-12-31",
+      "end": "2027-01-04",
+      "priority": 5,
+      "enabled": false
+    },
+    {
+      "id": "spring",
+      "start": "2027-02-01",
+      "end": "2027-02-21",
+      "priority": 10,
+      "enabled": false
+    }
+  ]
+}
