@@ -1,0 +1,49 @@
+name: UI preview verification
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --ignore-scripts playwright@1.55.1
+      - run: |
+          python3 -m http.server 8095 --bind 127.0.0.1 &
+          node --input-type=module <<'JS'
+          import {chromium} from 'playwright';
+          import assert from 'node:assert/strict';
+          const browser=await chromium.launch({channel:'chrome'});
+          const page=await browser.newPage();
+          page.setDefaultTimeout(5000);
+          for(const width of [320,390,1440]){
+            await page.setViewportSize({width,height:870});
+            for(const theme of ['classic','minimal','dark']) for(const festival of ['none','spring','christmas','newyear']){
+              await page.goto('http://127.0.0.1:8095/?theme='+theme+'&festival='+festival);
+              await page.waitForSelector('#share-page svg');
+              assert.equal(await page.getAttribute('html','data-oa-theme'),theme);
+              assert.equal(await page.getAttribute('html','data-oa-festival'),festival==='none'?null:festival);
+              assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+            }
+            await page.click('[data-sites-btn]');
+            await page.waitForSelector('#sitesMenu a');
+            await page.keyboard.press('Escape');
+            await page.click('[data-value=spring]');
+            await page.waitForSelector('html[data-oa-festival=spring] #share-page svg');
+          }
+          await browser.close();
+          JS
+      - name: Check live Pages
+        run: |
+          for i in {1..10}; do
+            if curl -fsSL --max-time 10 https://ui.openaa.com/ | grep -q 'preview.js' && curl -fsSL --max-time 10 https://ui.openaa.com/preview.js | grep -q 'OpenAAThemeConfig'; then exit 0; fi
+            sleep 8
+          done
+          exit 1

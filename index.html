@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN" data-oa-preview>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow"><title>OpenAA UI · 主题预览中心</title>
+<link rel="icon" href="assets/brand/favicon.ico">
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="header.css">
+<link rel="stylesheet" href="footer.css"><link rel="stylesheet" href="themes/theme.css">
+<script src="scripts/actions.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.65 var(--oa-font);background:var(--oa-surround);color:var(--oa-text)}
+main{max-width:940px;margin:auto;padding:32px 18px}h1{font-size:clamp(25px,4vw,36px);letter-spacing:-.04em;margin:0}p{margin:5px 0 18px;color:var(--oa-muted)}
+.panel{background:var(--oa-surface);border:1px solid var(--oa-border);border-radius:18px;padding:clamp(16px,4vw,30px);margin-bottom:20px}
+h2{font-size:16px;margin:0 0 10px}.row{display:flex;flex-wrap:wrap;gap:9px}.row+h2{margin-top:24px}
+.row button,#copy{font:inherit;color:inherit;cursor:pointer;background:transparent;border:1px solid var(--oa-border);border-radius:12px;padding:10px 15px;min-height:46px;display:flex;align-items:center;gap:9px}
+.row button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--oa-brand);border-color:transparent;font-weight:700}
+i.swatch{width:17px;height:17px;border-radius:50%;border:1px solid #8886}
+#copy{background:var(--oa-brand);color:var(--oa-surface);font-weight:600}
+#sample{border:1px solid var(--oa-border);border-radius:16px;background:var(--oa-surface);box-shadow:var(--oa-shadow)}
+#sample header{position:relative;border-radius:16px 16px 0 0;z-index:2}
+#sample footer{margin:0;border-radius:0 0 16px 16px}
+.demo{padding:24px 18px}.demo b{font-size:21px}.demo p{margin-bottom:0}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 12px}
+.bar h2{margin:0}#status{color:var(--oa-muted)}a{color:var(--oa-brand)}
+@media(max-width:420px){main{padding:20px 9px}.row button{padding:9px 11px}.oa-brand-word small{white-space:normal}}
+</style></head>
+<body><main>
+<h1>OpenAA UI</h1><p>主题预览中心 · 这里的选择只影响当前预览。</p>
+<section class="panel"><h2>基础主题</h2><div class="row" id="theme"></div>
+<h2>节日气氛</h2><div class="row" id="festival"></div></section>
+<div class="bar"><h2>Go 导航 · 公共组件预览</h2><button id="copy">复制预览链接</button></div>
+<output id="status" aria-live="polite">正在加载公共组件…</output>
+<section id="sample"></section>
+<p>点击四方格查看家族菜单，点击分享图标发送当前配色。示例展示公共页首和页脚，Go 首页保留独立布局。</p>
+<a href="https://go.openaa.com/">打开 Go 正式站 ↗</a>
+</main><script type="module" src="preview.js"></script></body></html>
