@@ -30,7 +30,12 @@ i.swatch{width:17px;height:17px;border-radius:50%;border:1px solid #8886}
 <h2>节日气氛</h2><div class="row" id="festival"></div></section>
 <div class="bar"><h2>Go 导航 · 公共组件预览</h2><button id="copy">复制预览链接</button></div>
 <output id="status" aria-live="polite">正在加载公共组件…</output>
-<section id="sample"></section>
+<section class="panel"><h2>Go 完整首页</h2>
+<div class="row"><button id="mobile" aria-pressed="true">手机</button><button id="wide" aria-pressed="false">宽屏</button><button id="compare" aria-pressed="false">查看原版</button></div>
+<p><label>模拟纽约日期 <input type="date" id="date"></label> <button id="reset">清除日期</button></p>
+<div style="overflow:auto"><iframe id="home" title="Go 首页实时预览" style="display:block;border:0;margin:auto;width:min(390px,100%);height:680px;border-radius:14px" loading="lazy"></iframe></div>
+<p><a id="full" target="_blank" rel="noopener">单独打开完整首页 ↗</a></p></section>
+<h2>公共页首与页脚</h2><section id="sample"></section>
 <p>点击四方格查看家族菜单，点击分享图标发送当前配色。示例展示公共页首和页脚，Go 首页保留独立布局。</p>
 <a href="https://go.openaa.com/">打开 Go 正式站 ↗</a>
 </main><script type="module" src="preview.js"></script></body></html>

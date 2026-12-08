@@ -9,6 +9,21 @@ async function init(){
  const root=document.documentElement;
  const choices={theme:[['classic','经典蓝','#1a73e8'],['minimal','超简白','#fff'],['dark','深夜黑','#151d2b']],festival:[['none','无装饰','transparent'],['spring','春节','#ae202c'],['christmas','圣诞','#075742'],['newyear','元旦','#26377a']]};
  const state={theme:root.dataset.oaTheme,festival:root.dataset.oaFestival||'none'};
+ const date=$('#date'),home=$('#home'),compare=$('#compare');
+ date.value=new URLSearchParams(location.search).get('date')||'';
+ function show(){
+  const original=compare.getAttribute('aria-pressed')==='true';
+  const params=new URLSearchParams(original?{theme:'classic',festival:'none'}:date.value?{theme:state.theme,date:date.value}:state);
+  home.src=$('#full').href='https://go.openaa.com/home-preview.html?'+params;
+ }
+ for(const id of ['mobile','wide'])$('#'+id).onclick=()=>{
+   home.style.width=id==='wide'?'1040px':'min(390px,100%)';
+   for(const k of ['mobile','wide'])$('#'+k).setAttribute('aria-pressed',String(k===id));
+ };
+ compare.onclick=()=>{const on=compare.getAttribute('aria-pressed')!=='true';compare.setAttribute('aria-pressed',String(on));compare.textContent=on?'返回所选主题':'查看原版';show()};
+ date.onchange=()=>{const params=new URLSearchParams(state);if(date.value){params.delete('festival');params.set('date',date.value)}location.search=params.toString()};
+ $('#reset').onclick=()=>{date.value='';date.onchange()};
+ show();
  for(const [key,items] of Object.entries(choices)){
   for(const [id,label,color] of items){
    const b=document.createElement('button');
@@ -32,6 +47,6 @@ async function init(){
  OpenAAUI.bindMenu(btn,menu);
  $('#copy').onclick=copy;
  $('#share-page').onclick=async()=>{try{if(navigator.share)await navigator.share({title:document.title,url:location.href});else await copy()}catch(e){if(e.name!=='AbortError')await copy()}};
- status.textContent=Array.from(document.querySelectorAll('[aria-pressed=true]'),b=>b.textContent).join(' · ');
+ status.textContent=Array.from(document.querySelectorAll('[data-value][aria-pressed=true]'),b=>b.textContent).join(' · ');
 }
 init().catch(e=>{status.textContent='预览加载失败，请刷新重试';console.error(e)});
