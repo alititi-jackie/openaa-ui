@@ -43,7 +43,7 @@ jobs:
       - name: Check live Pages
         run: |
           for i in {1..10}; do
-            if curl -fsSL --max-time 10 https://ui.openaa.com/ | grep -q 'preview.js' && curl -fsSL --max-time 10 https://ui.openaa.com/preview.js | grep -q 'OpenAAThemeConfig'; then exit 0; fi
+            if curl -fsSL --max-time 10 "https://ui.openaa.com/?v=$GITHUB_SHA" | grep -q 'id="home"' && curl -fsSL --max-time 10 https://ui.openaa.com/preview.js | grep -q 'OpenAAThemeConfig'; then exit 0; fi
             sleep 8
           done
           exit 1
@@ -54,7 +54,10 @@ jobs:
           import assert from 'node:assert/strict';
           const b=await chromium.launch({channel:'chrome'});
           const p=await b.newPage({viewport:{width:390,height:844}});
-          await p.goto('https://ui.openaa.com/?theme=classic&festival=spring',{waitUntil:'domcontentloaded'});
+          p.on('response',r=>{if(r.request().resourceType()==='document')console.log(r.status(),r.url())});
+          p.on('pageerror',e=>console.log(e.message));
+          await p.goto('https://ui.openaa.com/?theme=classic&festival=spring&v='+process.env.GITHUB_SHA,{waitUntil:'domcontentloaded'});
+          console.log(await p.title());
           await p.locator('#home').scrollIntoViewIfNeeded();
           const frame=p.frameLocator('#home');
           await frame.locator('html[data-oa-festival=spring] #brandFestive').waitFor({state:'visible'});
