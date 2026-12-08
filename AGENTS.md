@@ -7,7 +7,7 @@ Go 首页不得应用普通内页外框或按钮尺寸；构建时同步公共�
 
 顶部加载进度条：适用 Go、EN、DMV、Tools、Number 五站，主站排除，规格源自主站原版（3px、#1a73e8、轨道 rgba(26,115,232,.15)、5 秒缓动至 70%、落地不补满）。构建时固定版本同步 progress.css/js，使用 oa-progress、oa-progress-bar；各站不得再保留本地自制进度条。DMV 保留其 React 组件 NavProgress（Next 客户端导航 + 行内样式防覆盖），规格须与 progress.css 一致。
 
-导航与控件套（0.4.0）：悬浮返回上一页由 floating-navigation.js 自动生成，各站不得自写（DMV React 适配除外，规格须一致）；面包屑一律 oa-crumbs，横向导航一律 oa-sitenav，分类筛选一律 oa-chips，弹窗关闭一律 oa-close；按钮、输入、搜索一律 controls.css 的 oa-btn/oa-field/oa-search；卡片与正文一律 content.css 的 oa-card/oa-content；提示一律 OpenAAUI.toast，不得用 alert 或自制提示条。能以主站为基准的规格（按钮、输入、提示条）以主站现行值为准。工具页内部功能标签页、Go 首页搜索框等单站业务控件不在套内，登记为例外，不得据此新增第三套样式。
+导航与控件套（0.4.0）：悬浮返回上一页由 floating-navigation.js 自动生成，各站不得自写（DMV React 适配除外，规格须一致）；面包屑一律 oa-crumbs，横向导航一律 oa-sitenav，二级分类栏一律 oa-subnav（subnav.css），文章阅读进度一律 oa-readprogress（progress-reading.css/js），不得逐页内联，分类筛选一律 oa-chips，弹窗关闭一律 oa-close；按钮、输入、搜索一律 controls.css 的 oa-btn/oa-field/oa-search；卡片与正文一律 content.css 的 oa-card/oa-content；提示一律 OpenAAUI.toast，不得用 alert 或自制提示条。能以主站为基准的规格（按钮、输入、提示条）以主站现行值为准。工具页内部功能标签页、Go 首页搜索框等单站业务控件不在套内，登记为例外，不得据此新增第三套样式。
 
 页首位置（2026-12-07 站长定）：共享页首的 Logo、四格、分享位置是全系固定标准，页首内禁止再套一层带边距的容器（如 .wrap，曾使 Go 地名/旅游整体偏移 16px）。Box 的内容是全宽页面，页首保持其自有全宽设计，不在此标准内——站长已明确决定，不要再提议或询问 Box 页首对齐。
 
