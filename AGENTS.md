@@ -9,4 +9,6 @@ Go 首页不得应用普通内页外框或按钮尺寸；构建时同步公共�
 
 导航与控件套（0.4.0）：悬浮返回上一页由 floating-navigation.js 自动生成，各站不得自写（DMV React 适配除外，规格须一致）；面包屑一律 oa-crumbs，横向导航一律 oa-sitenav，分类筛选一律 oa-chips，弹窗关闭一律 oa-close；按钮、输入、搜索一律 controls.css 的 oa-btn/oa-field/oa-search；卡片与正文一律 content.css 的 oa-card/oa-content；提示一律 OpenAAUI.toast，不得用 alert 或自制提示条。能以主站为基准的规格（按钮、输入、提示条）以主站现行值为准。工具页内部功能标签页、Go 首页搜索框等单站业务控件不在套内，登记为例外，不得据此新增第三套样式。
 
+页首位置（2026-12-07 站长定）：共享页首的 Logo、四格、分享位置是全系固定标准，页首内禁止再套一层带边距的容器（如 .wrap，曾使 Go 地名/旅游整体偏移 16px）。Box 的内容是全宽页面，页首保持其自有全宽设计，不在此标准内——站长已明确决定，不要再提议或询问 Box 页首对齐。
+
 404 页一律用 oa-empty 版式（眉题+标题+说明+按钮行），规格对齐主站；全局 polish（::selection、:focus-visible）在 layout.css，各站不得另写。0.5.0 为本轮统一定版，各站一次性迁移，不得分轮跟版。
