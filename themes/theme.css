@@ -1,0 +1,12 @@
+:root[data-oa-theme="minimal"]{--oa-brand:#344054;--oa-shadow:none;--oa-surround:#fff;--oa-header-bg:#fff;--oa-border:#eceef1;--oa-icon-color:#344054}
+:root[data-oa-theme="dark"]{--oa-header-bg:#151d2b;--oa-surface:#151d2b;--oa-brand:#97c6ff;--oa-text:#f1f5f9;--oa-muted:#cbd5e1;--oa-border:#39485e;--oa-icon-color:#e2e8f0;--oa-hover:#314158;--oa-surround:#0b1220}
+:root[data-oa-theme="dark"] :is(.oa-footer,.oa-sitenav,.oa-card){background:var(--oa-surface);color:var(--oa-text)}
+:root[data-oa-theme="dark"] :is(.oa-footer,.oa-sitenav) a{color:var(--oa-text)}
+:root[data-oa-theme="dark"] .oa-sitenav a[aria-current]{color:#14263d;background:#97c6ff}
+[data-oa-festival="spring"]{--oa-fest:#ae202c;--oa-gold:#ffcf71}
+[data-oa-festival="christmas"]{--oa-fest:#075742;--oa-gold:#ffe0a0}
+[data-oa-festival="newyear"]{--oa-fest:#26377a;--oa-gold:#ffda87}
+:root[data-oa-festival] .oa-header{background:linear-gradient(110deg,var(--oa-fest),color-mix(in srgb,var(--oa-fest),black 18%));border-color:var(--oa-gold);--oa-brand:var(--oa-gold);--oa-icon-color:white;--oa-hover:#ffffff24}
+:root[data-oa-festival] .oa-header :is(.oa-brand,.oa-brand-word small){color:white}
+:root[data-oa-festival] .oa-menu{--oa-hover:var(--oa-border)}
+:root[data-oa-festival] .oa-footer{box-shadow:inset 0 2px var(--oa-gold)}
