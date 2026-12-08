@@ -7,11 +7,11 @@ Go 首页不得应用普通内页外框或按钮尺寸；构建时同步公共�
 
 顶部加载进度条：适用 Go、EN、DMV、Tools、Number 五站，主站排除，规格源自主站原版（3px、#1a73e8、轨道 rgba(26,115,232,.15)、5 秒缓动至 70%、落地不补满）。构建时固定版本同步 progress.css/js，使用 oa-progress、oa-progress-bar；各站不得再保留本地自制进度条。DMV 保留其 React 组件 NavProgress（Next 客户端导航 + 行内样式防覆盖），规格须与 progress.css 一致。
 
-导航与控件套（0.4.0）：悬浮返回上一页由 floating-navigation.js 自动生成，各站不得自写（DMV React 适配除外，规格须一致）；面包屑一律 oa-crumbs，横向导航一律 oa-sitenav，分类筛选一律 oa-chips，弹窗关闭一律 oa-close；按钮、输入、搜索一律 controls.css 的 oa-btn/oa-field/oa-search；卡片与正文一律 content.css 的 oa-card/oa-content；提示一律 OpenAAUI.toast，不得用 alert 或自制提示条。能以主站为基准的规格（按钮、输入、提示条）以主站现行值为准。工具页内部功能标签页、Go 首页搜索框等单站业务控件不在套内，登记为例外，不得据此新增第三套样式。
+导航与控件套（0.4.0）：悬浮返回上一页由 floating-navigation.js 自动生成，各站不得自写（DMV React 适配除外，规格须一致）；面包屑一律 oa-crumbs，横向导航一律 oa-sitenav，二级分类栏一律 oa-subnav（subnav.css），文章阅读进度一律 oa-readprogress（progress-reading.css/js），不得逐页内联，分类筛选一律 oa-chips，弹窗关闭一律 oa-close；按钮、输入、搜索一律 controls.css 的 oa-btn/oa-field/oa-search；卡片与正文一律 content.css 的 oa-card/oa-content；提示一律 OpenAAUI.toast，不得用 alert 或自制提示条。能以主站为基准的规格（按钮、输入、提示条）以主站现行值为准。工具页内部功能标签页、Go 首页搜索框等单站业务控件不在套内，登记为例外，不得据此新增第三套样式。
 
 页首位置（2026-12-07 站长定）：共享页首的 Logo、四格、分享位置是全系固定标准，页首内禁止再套一层带边距的容器（如 .wrap，曾使 Go 地名/旅游整体偏移 16px）。Box 的内容是全宽页面，页首保持其自有全宽设计，不在此标准内——站长已明确决定，不要再提议或询问 Box 页首对齐。
 
-404 页一律用 oa-404 版式（品牌行→标语→64px 的 404→说明→三按钮：回首页/GO 首页/OpenAA 主站；品牌行整块链接主站），规格见 README 0.6.0 条；全系统一，主站与 Box 以各自技术实现同款正文，不得另写一套。0.7.2 起（站长 2026-12-07 定）：除主站外七站 404 改为独立页——无页首、页脚、外框、蓝条与悬浮按钮，纯白底居中只留 oa-404 正文，尺寸不变；主站维持带壳。oa-empty 只作一般空状态。全局 polish（::selection、:focus-visible）在 layout.css，各站不得另写。0.7.0 为本轮统一定版，各站一次性迁移，不得分轮跟版。全系品牌蓝为 #1a73e8（--oa-brand，站长 2026-12-07 定，含主站；hover #1765cc、active #185abc），各站不得再出现 #2563eb 系旧蓝。
+404 的唯一标准为无壳独立版（templates/404.html：无页首、页脚、外框、蓝条与悬浮按钮，纯白底居中只留 oa-404 正文——品牌行→标语→64px 的 404（h1）→说明→三按钮：回首页/GO 首页/OpenAA 主站；品牌行整块链接主站；样式全部内联，不引外链样式表），规格沿 0.6.0/0.7.2 条；0.9.0 起（站长 2026-12-08 定）带壳版作废、content.css 的 oa-404 外链组件样式删除退役，各站不得再把 404 正文套进带壳页面或引外链 404 样式。主站 openaa.com 为既定例外（不使用本仓库，维持其带壳实现）；Box 以自有代码实现同款独立页正文。oa-empty 只作一般空状态。全局 polish（::selection、:focus-visible）在 layout.css，各站不得另写。0.7.0 为本轮统一定版，各站一次性迁移，不得分轮跟版。全系品牌蓝为 #1a73e8（--oa-brand，站长 2026-12-07 定，含主站；hover #1765cc、active #185abc），各站不得再出现 #2563eb 系旧蓝。
 
 ## 公共组件原版复用与多主题长期要求（2026-12-08）
 
