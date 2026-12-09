@@ -1,7 +1,7 @@
 /* Go owns geometry. Themes only paint the existing surfaces. */
 :root[data-oa-home][data-oa-theme=classic]{--bg:#fdfefe}
 [data-oa-home][data-oa-theme=classic] .uft{background:#f2f7fe}
-:root[data-oa-home][data-oa-theme=minimal]{--brand:#344054;--soft:#f6f7f9;--line:#e3e6ea;--shadow:0 1px 4px #1111}
+:root[data-oa-home][data-oa-theme=minimal]{--brand:#344054;--soft:#f6f7f9;--line:#d5dce6;--shadow:0 1px 4px #1111}
 :root[data-oa-home][data-oa-theme=dark]{color-scheme:dark;--bg:#101827;--text:#f4f7fc;--muted:#bcc9da;--line:#45546d;--brand:#97c6ff;--soft:#233148;--soft-hover:#33445c;--shadow:0 0 0 2px #97c6ff}
 [data-oa-home][data-oa-theme=dark] :is(.search-box,.featured-card,.top-action,.sites-menu,.uft,.brand-discovery,.morelinks){background:#192539;color:var(--text)}
 [data-oa-home][data-oa-theme=dark] :is(.shortcut-label,.shortcut-icon,.uft a,.uft-copy,.sites-menu a,.brand-discovery a,.brand-discovery button){color:var(--text)}
