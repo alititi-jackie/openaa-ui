@@ -1,5 +1,5 @@
 # OpenAA UI
-OpenAA 系列网站公共设计系统。版本 0.16.5。普通页面外框对齐主站：默认最大 560px，768px 起 760px，1024px 起 960px，1280px 起 1040px；正文与页首跟随外框。经典蓝外框定版（0.10.0）：全页一层底色 #fdfefe、主体透明、左右各 1px #1976d2 蓝线分界、无阴影，页首与页脚为 #f2f7fe 色带；超简白色带为 #f6f7f9（0.11.1）。各站须更新固定版本后重新构建才能生效。
+OpenAA 系列网站公共设计系统。版本 0.17.0。普通页面外框对齐主站：默认最大 560px，768px 起 760px，1024px 起 960px，1280px 起 1040px；正文与页首跟随外框。经典蓝外框定版（0.10.0）：全页一层底色 #fdfefe、主体透明、左右各 1px #1976d2 蓝线分界、无阴影，页首与页脚为 #f2f7fe 色带；超简白色带为 #f6f7f9（0.11.1）。各站须更新固定版本后重新构建才能生效。
 
 适用站点：菜单与页脚的链接名单共 7 站，顺序与名称以 sites.json 为唯一来源：OpenAA、Go导航、EN英语、DMV题库、Tools工具、Box百宝箱、Number手机靓号。Domains域名馆同为家族成员、使用并跟版同步本仓库，但站长 2026-12-08 定：链接名单不列它——成员资格管跟版，名单管露链接，两者分开；各站（含域名馆本站）的页首四方格菜单与页脚家族行均不出现域名馆链接。其中 openaa.com 是独立站点，不属于本仓库：它只出现在家族名单里供各站菜单与页脚链接，本身不使用本仓库的任何 UI 资源，其页面与导航由它自己的后台管理，不得按本仓库规范改动它。使用公共框架（页首、页脚、页宽等成套资源）的是 Go、EN、DMV、Tools、Number、Domains 六站；Box 为部分接入（tokens、页首、返回顶部），版式与页脚为其自有；其内容为全宽应用，页首保持自有全宽设计、不对齐共享页首位置（站长 2026-12-07 定，登记为例外，不要再提议改它）；各组件的细节范围以各自条目为准。各站新加页面等改动，先以本仓库为准。往本仓库新加任何组件或资源，须先经站长同意。
 
@@ -31,7 +31,7 @@ Go 首页不得应用普通内页外框或按钮尺寸；构建时同步公共�
 
 控件套（controls.css）：oa-btn 主按钮（品牌蓝、圆角 12px、14px、字重 800、最小高 44px，规格对齐主站现行主按钮）、oa-btn-secondary 次按钮、oa-btn-sm、oa-btn-block、oa-text-btn 文字按钮（清空/重置类统一用它）；oa-field 输入/下拉/多行（高 48px、圆角 12px、边 #e2e8f0、16px 字，规格对齐主站现行表单）、oa-search 搜索框（胶囊形、内嵌品牌蓝按钮）。
 
-内容套（content.css）：oa-card 卡片（圆角 16px、1px 边、内边距 16px，含 oa-card-title/oa-card-desc）；oa-content 正文区（标题层级、正文 15px/1.8、文内链接品牌蓝、悬停下划线），只作用于带 .oa-content 的容器，不全局污染；oa-empty 空状态。
+内容套（content.css）：oa-card 卡片（圆角 16px、1px 边、内边距 16px，含 oa-card-title/oa-card-desc）；oa-content 正文区（标题层级、正文 16px/1.9、文内链接品牌蓝、悬停下划线；0.17.0 起含文章组件 oa-article-meta/oa-lead/oa-toc/oa-faq/oa-sources/oa-related/oa-note），只作用于带 .oa-content 的容器，不全局污染；oa-empty 空状态。
 
 反馈套（feedback.css + toast.js）：oa-toast 底部居中提示条（距底 80px、圆角 12px、#27272a 底白字、2.5 秒自动消失，规格对齐主站 StatusToast）；调用 window.OpenAAUI.toast(文字)。各站不得再用 alert 或自制提示条。
 
@@ -66,3 +66,4 @@ Go 首页不得应用普通内页外框或按钮尺寸；构建时同步公共�
 0.16.5（2026-12-09 修隐患）：scripts/actions.js 不再以 Object.freeze 整体替换 window.OpenAAUI（旧写法与 toast.js 互斥：谁先加载都把对方弄失效，Go 曾被迫在本站脚本里绕行）；改为 Object.assign 合并注册，加载顺序无关，toast 与菜单行为可共存。各站接入 ui 时不再需要各自绕行。
 
 定版 0.11.0（2026-12-08 站长定，线条色统一）：全站所有细线与卡片/输入框边框在显示上统一为 #d5dce6，由单一令牌 --oa-border 供给（经典蓝与超简白同值；深夜黑为深色方案，自有 #39485e）。组件不得再写死浅色边框值，一律 var(--oa-border)：页首底线、页脚顶线、站内导航线、二级导航、标准卡片、输入框、搜索框、标签片、站点菜单、悬浮按钮均已收编。Go 首页 --line 同步 #d5dce6。
+定版 0.17.0（2026-12-09 站长定，全系文章与通用格式标准）：总要求＝各站逐站改好后切换无大差别。只定影响切换感知的硬项；细节排版放宽（以组件默认值为准、站内自洽即可，不逐像素考核）；新提案先不进标准（上一篇/下一篇、tags、分页、文章封面字段与 figure/blockquote/table 正文样式）。①content.css 的 oa-content 按五站比选修订：正文 16px/1.9、段距 14px、h1 28px、h2 21px 带品牌蓝左边条、h3 17px、列表项距 7px；新增文章组件 oa-article-meta（元信息行：分类 · 发布日期 · 更新日期）、oa-lead（无底色导语，一篇只许一个）、oa-toc（目录）、oa-faq（details 问答手风琴）、oa-sources（来源行）、oa-related（相关阅读）、oa-note（提示框）。②文章字段口径：slug、title、description、category、publishedAt、updatedAt 为必备字段；双日期同步进 JSON-LD 的 datePublished/dateModified；JSON-LD Article 字段集为 headline/description/inLanguage/datePublished/dateModified/articleSection/author/publisher/mainEntityOfPage，作者口径为 Organization。③页面标题格式全系统一「页面标题｜OpenAA 站名」（全角竖线、品牌在尾、站名用各站定名），废除 ASCII 竖线与连字符两种写法。④meta theme-color 与 manifest theme_color 统一 #1a73e8；pwa/manifest.template.json 的 theme_color 由旧蓝 #2563eb 改为 #1a73e8（标准源头订正）。⑤列表卡以 oa-card 为唯一标准，提示以 oa-toast 为唯一实现，各站本地变体在各自轮次回收。试点 Go 先行，其余站随各自轮次推进。Box 不大改（站长 2026-12-09 定：照搬其它站的应用，整站保持现状，其页首例外与整站差异均不回收）；DMV 页脚专属介绍块保留（同日站长确认）。
