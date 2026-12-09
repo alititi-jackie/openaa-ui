@@ -11,6 +11,10 @@
 [data-oa-home][data-oa-festival=newyear]{--accent:#384ca0;--wash:#e6e8ff;--trim:#cf9d40;--ornament:"✦"}
 :root[data-oa-home][data-oa-festival]{--brand:var(--accent);--soft:color-mix(in srgb,var(--wash) 50%,var(--bg))}
 :root[data-oa-home][data-oa-festival][data-oa-theme=dark]{--brand:var(--wash);--soft:color-mix(in srgb,var(--accent) 36%,var(--bg));--wash-bg:var(--accent)}
+[data-oa-home][data-oa-festival]{background:#fdfefe}
+[data-oa-home][data-oa-theme=minimal][data-oa-festival]{background:#fff}
+[data-oa-home][data-oa-theme=dark][data-oa-festival]{background:#101827}
+[data-oa-home][data-oa-festival]:before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse 85% 360px at 50% -80px,var(--wash),transparent);pointer-events:none;z-index:-1}
 [data-oa-home][data-oa-festival] body{background:transparent}
 [data-oa-home][data-oa-festival] body:before,[data-oa-home][data-oa-festival] body:after{content:var(--ornament);position:fixed;top:5px;left:3vw;pointer-events:none;font-size:30px;color:var(--trim);opacity:.82}
 [data-oa-home][data-oa-festival] body:after{left:auto;right:3vw;top:96px}
