@@ -1,5 +1,8 @@
-/* Shared behavior; callers retain their own presentation. */
-window.OpenAAUI = Object.freeze({
+/* Shared behavior; callers retain their own presentation.
+   Merge into window.OpenAAUI, never replace or freeze it: sibling
+   scripts (e.g. toast.js) register their own members on the same
+   object, in any load order. */
+window.OpenAAUI = Object.assign(window.OpenAAUI || {}, {
   bindMenu(button, menu, beforeToggle = () => {}) {
     const close = () => { menu.hidden = true; button.setAttribute('aria-expanded','false'); };
     button.addEventListener('click', e => { e.stopPropagation(); const open = menu.hidden; beforeToggle(); menu.hidden = !open; button.setAttribute('aria-expanded', String(open)); });
