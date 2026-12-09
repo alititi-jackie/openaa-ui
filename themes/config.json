@@ -19,10 +19,10 @@
     },
     {
       "id": "spring",
-      "start": "2027-02-01",
-      "end": "2027-02-21",
+      "start": "2026-12-08",
+      "end": "2026-12-10",
       "priority": 10,
-      "enabled": false
+      "enabled": true
     }
   ],
   "festivals": {
