@@ -26,10 +26,7 @@
    const festival=preview&&query.has('festival')?query.get('festival'):active?.id;
    root.dataset.oaTheme=theme;
    const explicit=preview&&query.has('festival');
-   const [yy,mm,dd]=now.split('-').map(Number);
-   const mark=config.festivals?.[[yy,mm,dd].join('-')]?.[0];
-   const fallback=mark==='🧧'?'spring':mm===12&&[24,25].includes(dd)?'christmas':mm===1&&dd===1?'newyear':null;
-   const selected=explicit?festival:festival||(root.hasAttribute('data-oa-home')?fallback:null);
+   const selected=festival;
    greet(explicit?'':now,selected);
    if(['spring','christmas','newyear'].includes(selected))root.dataset.oaFestival=selected;
   }catch{root.dataset.oaTheme='classic'}
