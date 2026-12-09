@@ -3,9 +3,9 @@
 :root[data-oa-theme="dark"] :is(.oa-footer,.oa-sitenav,.oa-card){background:var(--oa-surface);color:var(--oa-text)}
 :root[data-oa-theme="dark"] :is(.oa-footer,.oa-sitenav) a{color:var(--oa-text)}
 :root[data-oa-theme="dark"] .oa-sitenav a[aria-current]{color:#14263d;background:#97c6ff}
-[data-oa-festival="spring"]{--oa-fest:#ae202c;--oa-gold:#ffcf71}
-[data-oa-festival="christmas"]{--oa-fest:#075742;--oa-gold:#ffe0a0}
-[data-oa-festival="newyear"]{--oa-fest:#26377a;--oa-gold:#ffda87}
+:root[data-oa-festival="spring"]{--oa-fest:#ae202c;--oa-gold:#ffcf71;--oa-surround:#ffe4cc}
+:root[data-oa-festival="christmas"]{--oa-fest:#075742;--oa-gold:#ffe0a0;--oa-surround:#d8f4e5}
+:root[data-oa-festival="newyear"]{--oa-fest:#26377a;--oa-gold:#ffda87;--oa-surround:#e6e8ff}
 :root[data-oa-festival] .oa-header{background:linear-gradient(110deg,var(--oa-fest),color-mix(in srgb,var(--oa-fest),black 18%));border-color:var(--oa-gold);--oa-brand:var(--oa-gold);--oa-icon-color:white;--oa-hover:#ffffff24}
 :root[data-oa-festival] .oa-header :is(.oa-brand,.oa-brand-word small){color:white}
 :root[data-oa-festival] .oa-menu{--oa-hover:var(--oa-border)}
