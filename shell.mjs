@@ -64,14 +64,11 @@ export function renderHeader(site) {
 }
 
 // Footer three rows, fully specified here (the gap that spawned the kit):
-// row 1 关于本站 / 隐私政策 / [site extras] / 联系与反馈 / 添加到桌面,
+// row 1 关于本站 / 隐私政策 / 联系与反馈 / 添加到桌面 (fixed, no slots),
 // row 2 family roster, row 3 © year OpenAA · siteName · description.
 export function renderFooter(site) {
   const c = config(site);
-  const extra = (c.footerExtra || []).map(x =>
-    '<a href="' + url(x.href) + '">' + esc(x.label) + '</a>').join('');
   const row1 = '<a href="/about/">关于本站</a><a href="/privacy/">隐私政策</a>' +
-    extra +
     '<a href="https://go.openaa.com/feedback/?site=' +
     esc(encodeURIComponent(c.siteId)) + '">联系与反馈</a>' +
     '<button type="button" data-install>添加到桌面</button>';
