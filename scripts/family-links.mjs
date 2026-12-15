@@ -16,9 +16,14 @@ export function familyLinkPolicy(sites) {
 // Normalize only explicit new-window targets. Native modified clicks and
 // context menus remain entirely under browser control.
 export function observeFamilyLinks(root, isFamilyLink, base) {
+  const normalized = new WeakSet();
   function update(link) {
     if (link.target.toLowerCase() === '_blank' && isFamilyLink(link.getAttribute('href'), base)) {
+      normalized.add(link);
       link.removeAttribute('target');
+    } else if (normalized.has(link) && !link.hasAttribute('target') && !isFamilyLink(link.getAttribute('href'), base)) {
+      normalized.delete(link);
+      link.target = '_blank';
     }
   }
   function scan(node) {
@@ -28,7 +33,9 @@ export function observeFamilyLinks(root, isFamilyLink, base) {
   scan(root);
   const observer = new MutationObserver(records => {
     for (const record of records) {
-      if (record.type === 'attributes') scan(record.target);
+      if (record.type === 'attributes') {
+        if (record.target.matches('a[href]')) update(record.target);
+      }
       else record.addedNodes.forEach(scan);
     }
   });
