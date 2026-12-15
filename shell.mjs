@@ -21,9 +21,10 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g,
 // in this order. Sites may append their own files after them.
 export const OA_CSS = ['tokens.css','layout.css','header.css','footer.css',
   'navigation.css','subnav.css','controls.css','content.css','feedback.css',
-  'install.css','floating-navigation.css','progress.css','themes/theme.css'];
+  'install.css','floating-navigation.css','progress.css','dialog.css',
+  'lightbox.css','themes/theme.css'];
 export const OA_JS = ['scripts/actions.js','toast.js','scripts/install.js',
-  'floating-navigation.js','progress.js'];
+  'floating-navigation.js','progress.js','dialog.js','lightbox.js'];
 
 function config(c) {
   if (!c || !c.siteId || !c.siteName) throw Error('siteId and siteName required');
@@ -132,4 +133,23 @@ export function renderShell(html, site) {
     html = html.replace(k, () => v);
   }
   return html;
+}
+
+// Site navigation (0.22.0): items [{label, href, current}].
+export function renderSitenav(items) {
+  return '<nav class="oa-sitenav" aria-label="站内导航"><div class="oa-sitenav-in">' +
+    items.map(x => '<a href="' + url(x.href) + '"' +
+      (x.current ? ' class="on" aria-current="page"' : '') + '>' +
+      esc(x.label) + '</a>').join('') + '</div></nav>';
+}
+// Breadcrumbs (0.22.0): items [{label, href}]; last item is current page.
+export function renderCrumbs(items) {
+  return '<nav class="oa-crumbs" aria-label="面包屑">' + items.map((x, i) =>
+    i === items.length - 1
+      ? '<span aria-current="page">' + esc(x.label) + '</span>'
+      : '<a href="' + url(x.href) + '">' + esc(x.label) + '</a>').join('') + '</nav>';
+}
+// Skip link (0.22.0): first element in body, target is main content id.
+export function renderSkipLink(target = '#main') {
+  return '<a class="oa-skip" href="' + esc(target) + '">跳到主要内容</a>';
 }
