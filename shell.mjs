@@ -153,3 +153,39 @@ export function renderCrumbs(items) {
 export function renderSkipLink(target = '#main') {
   return '<a class="oa-skip" href="' + esc(target) + '">跳到主要内容</a>';
 }
+
+// SEO head (0.23.0): title format 页面标题｜OpenAA 站名 (0.17.0 standard),
+// description, canonical, Open Graph, Twitter card, optional JSON-LD.
+// opts: {title, description, canonical, image, type, publishedAt,
+//        updatedAt, section, jsonLd}
+export function renderSeoHead(site, opts = {}) {
+  const c = config(site);
+  const title = opts.title ? opts.title + '｜OpenAA ' + c.siteName
+    : 'OpenAA ' + c.siteName;
+  const out = ['<title>' + esc(title) + '</title>'];
+  if (opts.description)
+    out.push('<meta name="description" content="' + esc(opts.description) + '">');
+  if (opts.canonical)
+    out.push('<link rel="canonical" href="' + url(opts.canonical) + '">');
+  out.push('<meta property="og:site_name" content="OpenAA ' + esc(c.siteName) + '">');
+  out.push('<meta property="og:type" content="' + esc(opts.type || 'website') + '">');
+  out.push('<meta property="og:title" content="' + esc(title) + '">');
+  if (opts.description)
+    out.push('<meta property="og:description" content="' + esc(opts.description) + '">');
+  if (opts.canonical)
+    out.push('<meta property="og:url" content="' + url(opts.canonical) + '">');
+  if (opts.image) {
+    out.push('<meta property="og:image" content="' + url(opts.image) + '">');
+    out.push('<meta name="twitter:card" content="summary_large_image">');
+  } else out.push('<meta name="twitter:card" content="summary">');
+  if (opts.publishedAt)
+    out.push('<meta property="article:published_time" content="' + esc(opts.publishedAt) + '">');
+  if (opts.updatedAt)
+    out.push('<meta property="article:modified_time" content="' + esc(opts.updatedAt) + '">');
+  if (opts.section)
+    out.push('<meta property="article:section" content="' + esc(opts.section) + '">');
+  if (opts.jsonLd)
+    out.push('<script type="application/ld+json">' +
+      JSON.stringify(opts.jsonLd).replace(/</g, '\\u003c') + '</script>');
+  return out.join('');
+}
