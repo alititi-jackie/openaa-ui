@@ -54,7 +54,7 @@ export function renderHeader(site) {
   const c = config(site);
   return read('templates/header.html')
     .replace('<a class="oa-brand">', '<a class="oa-brand" href="' + url(c.home) + '">')
-    .replace('src="/logo.png"', 'src="' + c.uiBase + 'assets/brand/logo.png"')
+    .replace('src="/logo.png"', 'src="' + (c.logo || c.uiBase + 'assets/brand/logo.png') + '"')
     .replace('<small></small>', '<small>' + esc(c.label) + '</small>')
     .replace('aria-label="OpenAA 家族站点"></button>',
       'aria-label="OpenAA 家族站点">' + read('icons/grid.svg') + '</button>')
@@ -106,7 +106,7 @@ export function render404(site) {
   return read('templates/404.html')
     .replaceAll('{{SITE_NAME}}', esc(c.siteName))
     .replace('href="/favicon.ico"', 'href="' + c.uiBase + 'assets/brand/favicon.ico"')
-    .replace('src="/logo.png"', 'src="' + c.uiBase + 'assets/brand/logo.png"')
+    .replace('src="/logo.png"', 'src="' + (c.logo || c.uiBase + 'assets/brand/logo.png') + '"')
     .replace('href="/">回首页', 'href="' + url(c.home) + '">回首页');
 }
 
