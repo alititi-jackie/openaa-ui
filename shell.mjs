@@ -8,7 +8,11 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 
-const root = fileURLToPath(new URL('./', import.meta.url));
+// Bundlers (Astro/Vite) may relocate this module; OA_UI_ROOT points at the
+// synced ui directory when import.meta.url no longer sits beside templates/.
+const root = process.env.OA_UI_ROOT
+  ? path.resolve(process.env.OA_UI_ROOT) + path.sep
+  : fileURLToPath(new URL('./', import.meta.url));
 const cache = new Map();
 const read = p => {
   if (!cache.has(p)) cache.set(p, fs.readFileSync(path.join(root, p), 'utf8'));
