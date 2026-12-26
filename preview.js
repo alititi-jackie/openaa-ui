@@ -35,7 +35,7 @@ async function init(){
   }
  }
  $('#sample').innerHTML=head.replace('/logo.png','assets/brand/logo.png')+'<div class="demo"><b>探索更多，让生活更简单。</b><p>生活指南 · 中文地名 · 旅游攻略 · 常用导航</p></div>'+foot;
- $('.oa-brand img').src='assets/brand/logo.png';$('.oa-brand').href='https://go.openaa.com/';$('.oa-brand small').textContent='Go导航';
+ $('.oa-brand img').src='assets/brand/logo.png';$('.oa-brand').href='https://go.openaa.com/';$('.oa-brand small').textContent=JSON.parse(list).find(site=>site.id==='go').label;
  const menu=$('#sitesMenu'),btn=$('[data-sites-btn]');
  btn.innerHTML=grid;$('#share-page').innerHTML=share;
  for(const site of JSON.parse(list)){
@@ -43,7 +43,7 @@ async function init(){
   if(site.id==='go')a.setAttribute('aria-current','page');
   menu.append(a);$('.oa-footer-row:last-of-type').append(a.cloneNode(true));
  }
- $('.oa-footer-copy').textContent='© '+new Date().getFullYear()+' OpenAA · Go导航';
+ $('.oa-footer-copy').textContent='© '+new Date().getFullYear()+' OpenAA · '+JSON.parse(list).find(site=>site.id==='go').label;
  OpenAAUI.bindMenu(btn,menu);
  $('#copy').onclick=copy;
  $('#share-page').onclick=async()=>{try{if(navigator.share)await navigator.share({title:document.title,url:location.href});else await copy()}catch(e){if(e.name!=='AbortError')await copy()}};

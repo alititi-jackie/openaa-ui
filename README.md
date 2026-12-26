@@ -1,5 +1,5 @@
 # OpenAA UI
-OpenAA 系列网站公共设计系统。版本 0.23.0。普通页面外框对齐主站：默认最大 560px，768px 起 760px，1024px 起 960px，1280px 起 1040px；正文与页首跟随外框。经典蓝外框定版（0.10.0）：全页一层底色 #fdfefe、主体透明、左右各 1px #1976d2 蓝线分界、无阴影，页首与页脚为 #f2f7fe 色带；超简白色带为 #f6f7f9（0.11.1）。各站须更新固定版本后重新构建才能生效。
+OpenAA 系列网站公共设计系统。版本 0.25.0。普通页面外框对齐主站：默认最大 560px，768px 起 760px，1024px 起 960px，1280px 起 1040px；正文与页首跟随外框。经典蓝外框定版（0.10.0）：全页一层底色 #fdfefe、主体透明、左右各 1px #1976d2 蓝线分界、无阴影，页首与页脚为 #f2f7fe 色带；超简白色带为 #f6f7f9（0.11.1）。各站须更新固定版本后重新构建才能生效。
 
 适用站点：菜单与页脚的链接名单共 8 站，顺序与名称以 sites.json 为唯一来源：OpenAA、Go搜索、EN英语、Nav导航、DMV题库、Tools工具、Box百宝箱、Number手机靓号。Domains域名馆同为家族成员、使用并跟版同步本仓库，但站长 2026-12-08 定：链接名单不列它——成员资格管跟版，名单管露链接，两者分开；各站（含域名馆本站）的页首四方格菜单与页脚家族行均不出现域名馆链接。其中 openaa.com 是独立站点，不属于本仓库：它只出现在家族名单里供各站菜单与页脚链接，本身不使用本仓库的任何 UI 资源，其页面与导航由它自己的后台管理，不得按本仓库规范改动它。使用公共框架（页首、页脚、页宽等成套资源）的是 Go、EN、DMV、Tools、Number、Domains 六站；Box 为部分接入（tokens、页首、返回顶部），版式与页脚为其自有；其内容为全宽应用，页首保持自有全宽设计、不对齐共享页首位置（站长 2026-12-07 定，登记为例外，不要再提议改它）；各组件的细节范围以各自条目为准。各站新加页面等改动，先以本仓库为准。往本仓库新加任何组件或资源，须先经站长同意。
 
@@ -74,3 +74,11 @@ Go 首页不得应用普通内页外框或按钮尺寸；构建时同步公共�
 定版 0.21.1（2026-12-15 站长定）：页脚第一行统一定死四项，不设插槽；EN 页脚「我的收藏」接入时删除（收藏入口保留在站内其它位置）。
 定版 0.22.0（2026-12-15 站长定，模板补全；旧站能用就用、影响美观可暂不用，新站一律按模板）：①通用弹窗 dialog.css/js（源自 Tools dialog.js：焦点陷阱、Esc、遮罩关闭、焦点恢复，OpenAAUI.openDialog/closeDialog，标记 .oa-dialog-backdrop>.oa-dialog，关闭钮用 oa-close+data-dialog-close）。②站内导航与面包屑生成函数 renderSitenav/renderCrumbs 进 shell.mjs（样式仍 navigation.css）。③关于/隐私页骨架 templates/about.html、templates/privacy.html，只填标记槽位。④skip-link（renderSkipLink + layout.css .oa-skip）为全站标配。⑤图片灯箱 lightbox.css/js（img 加 data-lightbox 点击全屏，Esc/点击关闭）。⑥规范条：空状态 oa-empty、卡片 oa-card、按钮 oa-btn 为唯一标准，新页面必须用，旧页面随轮次回收不强制；PWA manifest 字段按 pwa/manifest.template.json，缓存策略各站自理；统计 tracker 是否全站统一待站长定。dialog/lightbox 已进 OA_CSS/OA_JS 标准清单。上一篇/下一篇、分页、tags 维持 0.17.0 口径暂不进标准；收藏、相关推荐形态差异大暂不收编。
 定版 0.23.0（2026-12-15）：只加两项已有多站实证痛点的——①SEO head 生成 renderSeoHead（标题格式「页面标题｜OpenAA 站名」、description、canonical、OG、Twitter card、文章时间/分类、JSON-LD 透传），此前各站手写靠自觉、漏项无声。②正文元素补全进 content.css：表格、figure 图注、.oa-video 16:9 嵌入、引用块、代码块。弹窗/灯箱/骨架屏/表单状态/图标库/通用错误页等未经生产验证的组件不预先入库，等真实站点做完验好再收编——模板库靠使用长出来。**新站规矩**：新开站优先使用本仓库已验证模板（shell.mjs 生成页首/页脚/head/SEO/导航/面包屑/搜索/404），缺什么先在本站做、验好再收编进本仓库；旧站能用就用、影响美观可暂不用。ui 自本版起冻结，先 Go 试点接入验证生成器，再逐站推广。
+
+## 0.25.0（2026-12-26）：统一关于 OpenAA
+
+- `sites.json` 继续作为八站 ID、名称、URL、顺序的唯一来源，新增中英文简介和英文名称；不改变原有菜单和页脚字段。Domains 不加入名单。
+- `about.json` 保存统一中英文品牌介绍；`shell.mjs` 导出 `getAboutContent(locale)`（结构化数据，适合 React/Astro）与 `renderAboutOpenAA(locale)`（静态 HTML 片段）。默认简体中文，英文使用 `en`。
+- 关于页面保留本站独立介绍、主要功能、必要的使用/隐私说明及联系方式；在联系方式之前使用共享片段，删除原有重复的品牌介绍。沿用 `oa-content`，不增加 CSS、浏览器脚本、运行时跨站请求或新窗口链接。
+- 静态 HTML 可在关于页模板放置 `<!-- OA:ABOUT -->`，由 `renderShell(html, {...site, locale: 'zh'})` 生成（也可直接调用 `renderAboutOpenAA()` 取得片段）；构建时随现有版本同步 `about.json` 和 `sites.json`。React/Astro 可读取 `getAboutContent` 的返回值渲染原生节点。若只使用 JSON，读取固定版本文件执行本地构建。Box 同步中英文内容，保持业务版式。主站独立维护页面，仅对照同一品牌数据，不引入 UI 资源。
+- 使用 `node --test tests/*.test.mjs` 检查站点名单、两种语言、链接、模板及既有行为。各分站仍需分别接入和部署，公共库更新不代表分站已完成。
