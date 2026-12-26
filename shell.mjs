@@ -98,11 +98,16 @@ export function renderHeader(site) {
 // Footer three rows, fully specified here (the gap that spawned the kit):
 // row 1 关于本站 / 隐私政策 / 联系与反馈 / 添加到桌面 (fixed, no slots),
 // row 2 family roster, row 3 © year OpenAA · siteName · description.
+// The main site has its own feedback form; only subsites use Go feedback.
+export function getFeedbackUrl(siteId) {
+  return siteId === 'main' ? 'https://openaa.com/feedback' :
+    'https://go.openaa.com/feedback/?site=' + encodeURIComponent(siteId);
+}
+
 export function renderFooter(site) {
   const c = config(site);
   const row1 = '<a href="/about/">关于本站</a><a href="/privacy/">隐私政策</a>' +
-    '<a href="https://go.openaa.com/feedback/?site=' +
-    esc(encodeURIComponent(c.siteId)) + '">联系与反馈</a>' +
+    '<a href="' + url(getFeedbackUrl(c.siteId)) + '">联系与反馈</a>' +
     '<button type="button" data-install>添加到桌面</button>';
   const copy = '© ' + esc(c.year || new Date().getUTCFullYear()) +
     ' OpenAA · ' + esc(c.siteName) +
@@ -239,7 +244,7 @@ export function getPrivacyContent(siteId, locale = 'zh', options = {}) {
       if (!Object.hasOwn(copy.blocks, key)) throw Error('Unknown privacy block: ' + key);
       return copy.blocks[key];
     }), feedbackLabel: copy.feedbackLabel,
-    feedbackUrl: 'https://go.openaa.com/feedback/?site=' + encodeURIComponent(siteId),
+    feedbackUrl: getFeedbackUrl(siteId),
     mainLabel: copy.mainLabel, mainUrl: siteId === 'main' ? null : 'https://openaa.com/privacy' };
 }
 
