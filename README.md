@@ -98,3 +98,9 @@ Go 首页不得应用普通内页外框或按钮尺寸；构建时同步公共�
 ## 0.26.1（2026-12-26）：主站反馈入口例外
 
 主站的联系与反馈、隐私请求一律使用 https://openaa.com/feedback，保留原主站反馈处理流程。`getFeedbackUrl(siteId)` 统一区分主站与子站；`getPrivacyContent`、`renderPrivacyContent` 和 `renderFooter` 使用此规则。七个系列子站继续使用 Go 的 feedback/?site=<id>。主站不接入公共 UI；子站输出不变，无须仅为此补丁单独重新部署。
+
+## 家族站点访问统计（2027-01-01 站长授权）
+
+- 统计范围仅为 sites.json 中八个公开站点；主站独立维护接收端、后台与数据库。七个子站在各自页面通用布局只加载一次 `https://openaa.com/analytics/tracker.js`（defer）。此脚本是主站独立运营的访问统计接口，不是公共 UI 资源，也不改变已有固定版本、本地 UI 同步规范。
+- 不统计后台、API、系统静态资源，不新增心跳、登录、数据库或工具数据采集；子站跨域请求不携带主站登录凭据。CSP 仅放行上述脚本及 `https://openaa.com/api/analytics/page-view`，不放宽其他安全指令。
+- 隐私政策只为实际接入站点启用 analytics 条款，Box 中英文同步。各站可单独固定 privacy.json 版本，避免为统计接入升级整个 UI。新接入需验证正式域名真实页面上报、跨域限制、去重和前后台隐私约束，不补造历史流量。
